@@ -33,7 +33,7 @@ hermes plugins install amd-tokenlab-provider
 Or straight from this repository:
 
 ```sh
-hermes plugins install https://github.com/OWNER/hermes-amd-tokenlab-provider
+hermes plugins install https://github.com/matrived/hermes-amd-tokenlab-provider
 ```
 
 The install asks for `AMD_TOKENLAB_API_KEY`. You can also set it later, either by picking
