@@ -66,6 +66,7 @@ default. Context windows and image input are as models.dev lists them.
 | `DeepSeek-V4.1-Flash` | 1M | yes | Default |
 | `DeepSeek-V4-Flash` | 1M | no | |
 | `Qwen3.8-27B` | 256K | yes | Fewer reasoning levels (see below) |
+| `Qwen4-35B-A3B` | 1M | yes | |
 | `Gemma-4-31B-IT` | 256K | yes | Used for auxiliary tasks (compression, summaries, vision) |
 | `MiniCPM-V-4.7-35B-A3B` | 256K | yes | |
 | `MiniCPM5-2B` | 128K | no | Small and fast |
@@ -82,7 +83,7 @@ nearest weaker one it does have, never raised.
 
 | Model | Accepted levels | What Hermes sends |
 |---|---|---|
-| DeepSeek-V4.1-Flash, DeepSeek-V4-Flash | none, minimal, low, medium, high, xhigh, max | The level you pick (`ultra` becomes `max`) |
+| DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, Qwen4-35B-A3B | none, minimal, low, medium, high, xhigh, max | The level you pick (`ultra` becomes `max`) |
 | Qwen3.8-27B | none, low, medium, xhigh | `minimal` becomes `low`, `high` becomes `medium`, `max` and `ultra` become `xhigh` |
 | Gemma 4, MiniCPM | not confirmed | No effort field; the server default applies |
 
