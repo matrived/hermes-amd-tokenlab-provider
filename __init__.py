@@ -10,7 +10,7 @@ This plugin registers one provider profile and nothing else. Requests go through
 OpenAI-compatible client; the plugin makes no network calls of its own.
 
 Request quirk: ``reasoning_effort`` is a top-level field and the accepted levels differ per model.
-The DeepSeek V4 models and Qwen4 take the full OpenAI-compatible set; Qwen3.8 takes none/low/medium/xhigh and
+The DeepSeek V4 models take the full OpenAI-compatible set; Qwen4 takes none/low/high/xhigh; Qwen3.8 takes none/low/medium/xhigh and
 answers HTTP 400 to ``minimal``, ``high`` and ``max``. Requests are clamped onto the model's levels
 (nearest weaker level, never stronger). Models whose levels have not been verified get no effort
 field. An unset effort sends nothing (the server default applies); thinking off sends ``none``.
@@ -35,7 +35,7 @@ _ALIASES = ("amd-token-lab",)
 _EFFORTS_BY_PREFIX: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("deepseek-v4", ("none", "minimal", "low", "medium", "high", "xhigh", "max")),
     ("qwen3.8", ("none", "low", "medium", "xhigh")),
-    ("qwen4", ("none", "minimal", "low", "medium", "high", "xhigh", "max")),
+    ("qwen4", ("none", "low", "high", "xhigh")),
 )
 
 # Routing endpoints listed by /v1/models that are not chat models.

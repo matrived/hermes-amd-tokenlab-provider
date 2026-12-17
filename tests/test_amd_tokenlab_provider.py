@@ -267,10 +267,11 @@ def test_transport_omits_effort_for_unverified_models(profile):
     assert "reasoning" not in kwargs.get("extra_body", {})
 
 
-def test_qwen4_takes_every_effort_level_and_is_curated(profile):
-    """Qwen4-35B-A3B on Token Lab accepts every reasoning_effort level (checked live), so nothing is clamped."""
+def test_qwen4_uses_its_own_effort_levels_and_is_curated(profile):
+    """Qwen4-35B-A3B's thinking levels are off/low/high/xhigh; other requests clamp onto them."""
     assert "Qwen4-35B-A3B" in profile.fallback_models
-    assert profile.setup_reasoning_efforts("Qwen4-35B-A3B") == _ALL_LEVELS
-    for effort in ("minimal", "low", "medium", "high", "xhigh", "max"):
-        assert _wire(profile, "Qwen4-35B-A3B", {"enabled": True, "effort": effort}) == ({}, {"reasoning_effort": effort})
+    assert profile.setup_reasoning_efforts("Qwen4-35B-A3B") == ("low", "high", "xhigh")
+    for effort, expected in (("minimal", "low"), ("low", "low"), ("medium", "low"), ("high", "high"),
+                             ("xhigh", "xhigh"), ("max", "xhigh"), ("ultra", "xhigh")):
+        assert _wire(profile, "Qwen4-35B-A3B", {"enabled": True, "effort": effort}) == ({}, {"reasoning_effort": expected})
     assert _wire(profile, "Qwen4-35B-A3B", {"enabled": False}) == ({}, {"reasoning_effort": "none"})
