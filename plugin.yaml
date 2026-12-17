@@ -1,6 +1,6 @@
 name: amd-tokenlab-provider
 kind: model-provider
-version: 1.0.2
+version: 1.0.1
 description: AMD Token Lab, OpenAI-compatible inference on AMD Instinct GPUs (DeepSeek V4, Qwen4, Qwen3.8, Gemma 4, MiniCPM)
 author: Maharshi Trivedi
 requires_hermes: ">=0.23.6"
